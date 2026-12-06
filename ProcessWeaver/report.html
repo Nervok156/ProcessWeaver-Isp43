@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>ProcessWeaver Report</title>
+<style>
+body { font-family: Segoe UI, Arial, sans-serif; margin: 40px; background: #f7f9fc; color: #222; }
+h1, h2 { color: #1a365d; }
+.card { background: white; border-radius: 10px; padding: 20px; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+th { background: #edf2f7; }
+.badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 13px; }
+.good { background: #c6f6d5; }
+.bad { background: #fed7d7; }
+pre { background: #edf2f7; padding: 15px; border-radius: 8px; overflow-x: auto; }
+</style>
+</head>
+<body>
+<h1>ProcessWeaver — Отчёт анализа процесса</h1>
+<p><b>Студент:</b> Копыл Илья, группа Исп43</p>
+<div class='card'><h2>Метрики процесса</h2><ul><li>Всего событий: <b>17</b></li><li>Уникальных авторов: <b>1</b></li><li>Уникальных кейсов: <b>10</b></li></ul></div><div class='card'><h2>Проверка соответствия (Conformance)</h2><p>Fitness score: <span class='badge bad'>31.25%</span></p><p>Разрешённых переходов: 5 / 16</p></div><div class='card'><h2>As-Is процесс (Graphviz DOT)</h2><pre>digraph Process {
+  rankdir=LR;
+  node [shape=box, style=rounded];
+
+  "IssueAssigned" -> "IssueCreated" [label="3"];
+  "IssueCreated" -> "IssueAssigned" [label="2"];
+  "IssueCreated" -> "IssueCreated" [label="2"];
+  "CommitPushed" -> "IssueAssigned" [label="1"];
+  "CommitPushed" -> "IssueClosed" [label="1"];
+  "Documentation" -> "IssueClosed" [label="1"];
+  "IssueAssigned" -> "CommitPushed" [label="1"];
+  "IssueClosed" -> "CommitPushed" [label="1"];
+  "IssueClosed" -> "Documentation" [label="1"];
+  "IssueClosed" -> "IssueCreated" [label="1"];
+  "IssueCreated" -> "CommitPushed" [label="1"];
+  "IssueCreated" -> "IssueClosed" [label="1"];
+}
+</pre></div><div class='card'><h2>To-Be модель</h2><ul><li>start → IssueCreated</li><li>IssueCreated → IssueAssigned</li><li>IssueAssigned → CommitPushed</li><li>CommitPushed → IssueClosed</li><li>IssueClosed → end</li><li>IssueCreated → Documentation</li><li>Documentation → IssueClosed</li></ul></div><p style='color:#666; margin-top:40px;'>Сгенерировано системой ProcessWeaver</p></body></html>

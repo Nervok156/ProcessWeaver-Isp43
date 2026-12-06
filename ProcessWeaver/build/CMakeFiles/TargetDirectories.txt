@@ -1,0 +1,3 @@
+B:/Провода/проекты по егорову/ProcessWeaver/build/CMakeFiles/ProcessWeaver.dir
+B:/Провода/проекты по егорову/ProcessWeaver/build/CMakeFiles/edit_cache.dir
+B:/Провода/проекты по егорову/ProcessWeaver/build/CMakeFiles/rebuild_cache.dir

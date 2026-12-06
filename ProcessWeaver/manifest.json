@@ -1,0 +1,41 @@
+{
+  "project": "ProcessWeaver",
+  "student": "Копыл Илья",
+  "group": "Исп43",
+  "version": "0.1.0",
+  "build": {
+    "cxx_standard": "C++20",
+    "compiler": "GCC/MinGW 15.2.0",
+    "cmake_version": ">= 3.20",
+    "build_type": "RelWithDebInfo"
+  },
+  "input_data": {
+    "git_repository": {
+      "name": "ARCHER-SITE-13",
+      "url": "https://github.com/Nervok156/ARCHER-SITE-13",
+      "commits_analyzed": 4
+    },
+    "issues": {
+      "type": "synthetic",
+      "count": 6,
+      "generation_rules": "6 задач, 3 закрыты, метки feature/bug/docs/performance/ui, даты согласованы с коммитами"
+    }
+  },
+  "features": [
+    "Git CLI import",
+    "Synthetic Issues import",
+    "SQLite EventLog with deduplication",
+    "Process metrics",
+    "As-Is process graph (heuristic)",
+    "To-Be DSL parser",
+    "Conformance checking",
+    "8 compliance rules",
+    "What-If simulations",
+    "HTML report"
+  ],
+  "outputs": [
+    "processweaver.db",
+    "report.html",
+    "manifest.json"
+  ]
+}
